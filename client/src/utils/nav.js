@@ -1,0 +1,90 @@
+import {
+  LayoutDashboard, BookOpen, Library, ClipboardCheck, LineChart, GraduationCap, CalendarDays, Bookmark, Bot, MessageSquare, Bell, UserCog,
+  Users, School, Settings, Megaphone, Layers, FileText, Inbox, Building2, UserCheck, ShieldCheck, ScrollText, Send,
+} from 'lucide-react';
+
+/** Sidebar navigation per role. `label` is an i18n key. `end` = exact-match highlighting. */
+const common = [
+  { to: '/app/notifications', label: 'nav.notifications', icon: Bell },
+  { to: '/app/profile', label: 'nav.profile', icon: UserCog },
+];
+
+export const NAV = {
+  student: [
+    { to: '/app', label: 'nav.dashboard', icon: LayoutDashboard, end: true },
+    { to: '/app/courses', label: 'nav.myCourses', icon: BookOpen },
+    { to: '/app/library', label: 'nav.library', icon: Library },
+    { to: '/app/exams', label: 'nav.exams', icon: ClipboardCheck },
+    { to: '/app/analytics', label: 'nav.analytics', icon: LineChart },
+    { to: '/app/scholarships', label: 'nav.scholarships', icon: GraduationCap },
+    { to: '/app/planner', label: 'nav.planner', icon: CalendarDays },
+    { to: '/app/bookmarks', label: 'nav.bookmarks', icon: Bookmark },
+    { to: '/app/schools', label: 'nav.schools', icon: Building2 },
+    { to: '/app/assistant', label: 'nav.assistant', icon: Bot, requires: 'ai' },
+    { to: '/app/messages', label: 'nav.messages', icon: MessageSquare },
+    ...common,
+  ],
+  teacher: [
+    { to: '/app', label: 'nav.dashboard', icon: LayoutDashboard, end: true },
+    { to: '/app/teaching/courses', label: 'nav.teachingCourses', icon: BookOpen },
+    { to: '/app/manage/exams', label: 'nav.manageExams', icon: ClipboardCheck },
+    { to: '/app/manage/resources', label: 'nav.manageResources', icon: Library },
+    { to: '/app/teaching/students', label: 'nav.teachingStudents', icon: Users },
+    { to: '/app/my-schools', label: 'nav.mySchools', icon: Building2 },
+    { to: '/app/manage/structure', label: 'nav.manageStructure', icon: Layers },
+    { to: '/app/messages', label: 'nav.messages', icon: MessageSquare },
+    ...common,
+  ],
+  school: [
+    { to: '/app', label: 'nav.dashboard', icon: LayoutDashboard, end: true },
+    { to: '/app/school', label: 'nav.schoolProfile', icon: School, end: true },
+    { to: '/app/school/teachers', label: 'nav.schoolTeachers', icon: UserCheck },
+    { to: '/app/school/students', label: 'nav.schoolStudents', icon: Users },
+    { to: '/app/school/report', label: 'nav.schoolReport', icon: LineChart },
+    ...common,
+  ],
+  content_manager: [
+    { to: '/app', label: 'nav.dashboard', icon: LayoutDashboard, end: true },
+    { to: '/app/manage/resources', label: 'nav.manageResources', icon: Library },
+    { to: '/app/manage/scholarships', label: 'nav.manageScholarships', icon: GraduationCap },
+    { to: '/app/manage/exams', label: 'nav.manageExams', icon: ClipboardCheck },
+    { to: '/app/manage/announcements', label: 'nav.manageAnnouncements', icon: Megaphone },
+    { to: '/app/manage/structure', label: 'nav.manageStructure', icon: Layers },
+    ...common,
+  ],
+  admin: [
+    { to: '/app', label: 'nav.dashboard', icon: LayoutDashboard, end: true },
+    { perm: 'users.view', to: '/app/admin/users', label: 'nav.adminUsers', icon: Users },
+    { perm: 'schools.manage', to: '/app/admin/schools', label: 'nav.adminSchools', icon: School },
+    { perm: 'courses.manage', to: '/app/admin/courses', label: 'nav.adminCourses', icon: BookOpen },
+    { perm: 'resources.moderate', to: '/app/manage/resources', label: 'nav.manageResources', icon: Library },
+    { perm: 'exams.manage', to: '/app/manage/exams', label: 'nav.manageExams', icon: ClipboardCheck },
+    { perm: 'scholarships.manage', to: '/app/manage/scholarships', label: 'nav.manageScholarships', icon: GraduationCap },
+    { perm: 'announcements.manage', to: '/app/manage/announcements', label: 'nav.manageAnnouncements', icon: Megaphone },
+    { perm: 'subjects.manage', to: '/app/manage/structure', label: 'nav.manageStructure', icon: Layers },
+    { perm: 'messages.moderate', to: '/app/admin/contacts', label: 'nav.adminContacts', icon: Inbox },
+    { perm: 'notifications.manage', to: '/app/admin/notifications', label: 'nav.adminNotifications', icon: Send },
+    { perm: 'logs.view', to: '/app/admin/audit-logs', label: 'nav.adminAudit', icon: ScrollText },
+    { perm: 'settings.manage', to: '/app/admin/settings', label: 'nav.adminSettings', icon: Settings },
+    ...common,
+  ],
+  super_admin: [
+    { to: '/app', label: 'nav.dashboard', icon: LayoutDashboard, end: true },
+    { to: '/app/superadmin/admins', label: 'nav.superAdmins', icon: ShieldCheck },
+    { perm: 'users.view', to: '/app/admin/users', label: 'nav.adminUsers', icon: Users },
+    { perm: 'schools.manage', to: '/app/admin/schools', label: 'nav.adminSchools', icon: School },
+    { perm: 'courses.manage', to: '/app/admin/courses', label: 'nav.adminCourses', icon: BookOpen },
+    { perm: 'resources.moderate', to: '/app/manage/resources', label: 'nav.manageResources', icon: Library },
+    { perm: 'exams.manage', to: '/app/manage/exams', label: 'nav.manageExams', icon: ClipboardCheck },
+    { perm: 'scholarships.manage', to: '/app/manage/scholarships', label: 'nav.manageScholarships', icon: GraduationCap },
+    { perm: 'announcements.manage', to: '/app/manage/announcements', label: 'nav.manageAnnouncements', icon: Megaphone },
+    { perm: 'subjects.manage', to: '/app/manage/structure', label: 'nav.manageStructure', icon: Layers },
+    { perm: 'messages.moderate', to: '/app/admin/contacts', label: 'nav.adminContacts', icon: Inbox },
+    { perm: 'notifications.manage', to: '/app/admin/notifications', label: 'nav.adminNotifications', icon: Send },
+    { perm: 'logs.view', to: '/app/admin/audit-logs', label: 'nav.adminAudit', icon: ScrollText },
+    { perm: 'settings.manage', to: '/app/admin/settings', label: 'nav.adminSettings', icon: Settings },
+    ...common,
+  ],
+};
+
+export { FileText };

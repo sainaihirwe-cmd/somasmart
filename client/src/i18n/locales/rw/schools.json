@@ -1,0 +1,13 @@
+{
+  "nav.schools": "Shaka ishuri ryanjye",
+  "schools.title": "Amashuri",
+  "schools.subtitle": "Saba kwinjira mu ishuri ryawe kugira ngo abarimu n'ishuri bagufashe.",
+  "schools.search": "Shakisha ishuri ku izina",
+  "schools.join": "Saba kwinjira",
+  "schools.status.pending": "Ubusabe butegereje",
+  "schools.status.active": "Umunyamuryango",
+  "schools.status.invited": "Waratumiwe",
+  "schools.requested": "Ubusabe bwoherejwe. Ishuri rizabusuzuma.",
+  "schools.none": "Nta shuri ryemejwe ryabonetse",
+  "schools.noneText": "Hagaragazwa gusa amashuri yemejwe na SomaSmart."
+}

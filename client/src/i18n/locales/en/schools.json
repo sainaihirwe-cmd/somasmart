@@ -1,0 +1,13 @@
+{
+  "nav.schools": "Find my school",
+  "schools.title": "Schools",
+  "schools.subtitle": "Request to join your school so your teachers and school can support you.",
+  "schools.search": "Search schools by name",
+  "schools.join": "Request to join",
+  "schools.status.pending": "Request pending",
+  "schools.status.active": "Member",
+  "schools.status.invited": "Invited",
+  "schools.requested": "Request sent. The school will review it.",
+  "schools.none": "No verified schools found",
+  "schools.noneText": "Only schools verified by SomaSmart are listed."
+}
