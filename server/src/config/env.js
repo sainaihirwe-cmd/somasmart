@@ -2,7 +2,8 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const bool = (v, d = false) => (v === undefined ? d : ['1', 'true', 'yes'].includes(String(v).toLowerCase()));
-const isProd = process.env.NODE_ENV === 'production';
+// Render sets RENDER=true on every service, so treat it as production even if NODE_ENV was not added.
+const isProd = process.env.NODE_ENV === 'production' || process.env.RENDER === 'true';
 
 // Fail fast with a clear message when a production deploy is missing required settings.
 if (isProd) {
