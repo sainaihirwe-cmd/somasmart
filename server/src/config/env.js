@@ -7,7 +7,7 @@ const isProd = process.env.NODE_ENV === 'production' || process.env.RENDER === '
 
 // Fail fast with a clear message when a production deploy is missing required settings.
 if (isProd) {
-  const missing = ['MONGODB_URI', 'JWT_SECRET', 'CLIENT_URL'].filter((k) => !process.env[k]);
+  const missing = ['MONGODB_URI', 'JWT_SECRET'].filter((k) => !process.env[k]);
   if (missing.length) {
     console.error(`Missing required environment variable(s): ${missing.join(', ')}. Add them in the Render service -> Environment tab.`);
     process.exit(1);

@@ -37,7 +37,10 @@ export function originGuard(req, res, next) {
   if (req.headers.authorization?.startsWith('Bearer ') || !req.cookies?.[env.cookieName]) return next();
   let origin = req.headers.origin;
   if (!origin && req.headers.referer) { try { origin = new URL(req.headers.referer).origin; } catch { /* ignore */ } }
-  if (!origin || !env.clientUrls.includes(origin)) return res.status(403).json({ success: false, message: 'Request origin not allowed' });
+  // Same-origin requests (the API also serves the built frontend) are always fine.
+  let sameOrigin = false;
+  try { sameOrigin = !!origin && new URL(origin).host === (req.headers['x-forwarded-host'] || req.headers.host); } catch { /* ignore */ }
+  if (!origin || (!sameOrigin && !env.clientUrls.includes(origin))) return res.status(403).json({ success: false, message: 'Request origin not allowed' });
   next();
 }
 

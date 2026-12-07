@@ -131,3 +131,15 @@ See also: [`docs/STRUCTURE.md`](docs/STRUCTURE.md) for the annotated folder tree
 
 ## Status
 See the final report in the project hand-off for what has been built and verified vs. what remains.
+
+## Simplest deploy: one Render service
+
+The API also serves the built frontend, so a single Render **Web Service** is enough (one URL, no CORS or cross-site cookie setup):
+
+- Root Directory: *(leave empty)*
+- Build Command: `npm run render-build`
+- Start Command: `npm start`
+- Environment: `NODE_ENV=production`, `MONGODB_URI` (Atlas), `JWT_SECRET` (long random text). `CLIENT_URL` is optional.
+- Health Check Path: `/api/health`
+
+Then in the service Shell run `create-admin` (see above) and `npm run seed -- --structure-only --prefix server`. `render.yaml` describes the same service.

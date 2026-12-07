@@ -1,3 +1,6 @@
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
@@ -15,7 +18,20 @@ export function createApp() {
   if (env.trustProxy) app.set('trust proxy', 1);
   app.disable('x-powered-by');
 
-  app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+  app.use(helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+    contentSecurityPolicy: {
+      directives: {
+        'default-src': ["'self'"],
+        'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+        'font-src': ["'self'", 'https://fonts.gstatic.com', 'data:'],
+        'img-src': ["'self'", 'data:', 'blob:', 'https:'],
+        'media-src': ["'self'", 'blob:', 'https:'],
+        'frame-src': ["'self'", 'https:'],
+        'connect-src': ["'self'"],
+      },
+    },
+  }));
   app.use(cors({
     origin(origin, cb) {
       // Allow same-origin / tools without Origin header, and the explicitly configured frontends only.
@@ -34,6 +50,14 @@ export function createApp() {
 
   app.use('/api', maintenanceGuard);
   app.use('/api', routes);
+
+  // One-service deploy: when the frontend has been built, serve it from this API (single URL, no CORS / cross-site cookies).
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const dist = ['../../frontend/dist', '../../client/dist'].map((p) => path.resolve(here, p)).find((p) => fs.existsSync(path.join(p, 'index.html')));
+  if (dist && !env.isTest) {
+    app.use(express.static(dist, { index: false, maxAge: '1h' }));
+    app.get(/^\/(?!api(\/|$)).*/, (_req, res) => res.sendFile(path.join(dist, 'index.html')));
+  }
   app.use(notFound);
   app.use(errorHandler);
   return app;

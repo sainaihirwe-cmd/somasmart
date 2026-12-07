@@ -1,22 +1,22 @@
-# Render Blueprint — API service. (Create via Render dashboard → New → Blueprint, or configure the same values manually.)
+# Render Blueprint - ONE web service: the API also serves the built React frontend (single URL, no CORS / cross-site cookie issues).
+# Dashboard: New -> Blueprint (or create a Web Service by hand with the same build/start commands and leave Root Directory empty).
 services:
   - type: web
-    name: somasmart-api
+    name: somasmart
     runtime: node
-    rootDir: server
     plan: free
-    buildCommand: npm install
+    buildCommand: npm run render-build
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
       - key: MONGODB_URI
-        sync: false          # paste your MongoDB Atlas connection string
+        sync: false          # paste your MongoDB Atlas connection string (…mongodb.net/somasmart?retryWrites=true&w=majority)
       - key: JWT_SECRET
         generateValue: true
       - key: CLIENT_URL
-        sync: false          # e.g. https://somasmart.vercel.app (comma-separate multiple origins)
+        sync: false          # optional: only needed if the frontend is hosted on a different address
       - key: CLOUDINARY_CLOUD_NAME
         sync: false
       - key: CLOUDINARY_API_KEY
@@ -33,19 +33,3 @@ services:
         sync: false
       - key: AI_API_KEY
         sync: false
-
-  # Frontend (static site). After the API is live, set VITE_API_URL to https://<your-api>.onrender.com/api
-  # and set the API's CLIENT_URL to this site's URL (https://<your-site>.onrender.com).
-  - type: web
-    name: somasmart-web
-    runtime: static
-    rootDir: client
-    buildCommand: npm install && npm run build
-    staticPublishPath: dist
-    envVars:
-      - key: VITE_API_URL
-        sync: false
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
