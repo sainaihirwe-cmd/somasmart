@@ -6,6 +6,7 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
+    "build": "echo No build step for the API",
     "dev": "node --watch src/server.js",
     "seed": "node src/seed.js",
     "dev:db": "node scripts/dev-db.js",
@@ -13,7 +14,7 @@
     "test": "vitest run"
   },
   "engines": {
-    "node": ">=18"
+    "node": "22.x"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
