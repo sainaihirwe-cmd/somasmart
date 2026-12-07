@@ -1,3 +1,6 @@
 node_modules
 dist
 .env
+
+# generated on Render only (see scripts/render-compat.mjs)
+/npm run dev/
