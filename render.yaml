@@ -1,16 +1,36 @@
-# Render Blueprint - FRONTEND ONLY (static site). The backend will be added later.
+# Render Blueprint - BACKEND ONLY (API). The frontend is deployed separately and connected later.
 # Dashboard: New -> Blueprint -> pick this repo. Every field below is filled in for you.
 services:
   - type: web
-    name: somasmart-web
-    runtime: static
-    rootDir: client
-    buildCommand: npm install && npm run build
-    staticPublishPath: dist
+    name: somasmart-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
     envVars:
-      - key: VITE_API_URL
-        sync: false          # set later to https://<your-api>.onrender.com/api once the backend is deployed (leave empty for now)
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false          # paste your MongoDB Atlas connection string (…mongodb.net/somasmart?retryWrites=true&w=majority)
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false          # later: the frontend address, e.g. https://somasmart-web.onrender.com (comma-separate several)
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: AI_API_KEY
+        sync: false
