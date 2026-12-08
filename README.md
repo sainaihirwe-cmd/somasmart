@@ -11,7 +11,7 @@ Students across Rwanda face uneven access to quality revision material, limited 
 | Area | What it does |
 |---|---|
 | Roles | Student, Teacher, School, Administrator, Content Manager — enforced on the server (RBAC), with separate dashboards |
-| Auth | Register/login/logout, bcrypt (cost 12), JWT in an httpOnly cookie (or Bearer), email verification, password reset, lockout after repeated failures, rate limiting |
+| Auth | Student self-registration without email verification, login/logout, bcrypt (cost 12), JWT in an httpOnly cookie (or Bearer), password reset, lockout after repeated failures, rate limiting |
 | Learning library | Search/filter by level, year, subject, topic, type, category, language; PDF/Word/PowerPoint/image upload (signature-checked, size-limited), video links, preview, download, bookmarks, recently viewed, approval workflow |
 | Courses | O-Level & A-Level academic structure (subjects only apply to configured levels; A-Level combinations), courses, lessons, objectives, open/approval enrolment, lesson completion & progress |
 | Exams | MCQ, true/false, written; scheduled windows, duration, passing mark, max attempts; **server-side deadline**, autosave, auto-grading, teacher review of written answers, results visibility policies (immediate / after close / manual), explanations, CSV export |

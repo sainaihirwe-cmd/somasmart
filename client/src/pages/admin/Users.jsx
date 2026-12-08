@@ -150,7 +150,6 @@ export default function Users() {
       },
     },
     { key: 'isActive', header: t('label.status'), render: (u) => <Badge tone={u.isActive ? 'green' : 'red'}>{u.isActive ? t('status.active') : t('admin.users.inactive')}</Badge> },
-    { key: 'emailVerified', header: t('admin.users.verified'), render: (u) => <Badge tone={u.emailVerified ? 'green' : 'amber'}>{u.emailVerified ? t('status.verified') : t('status.unverified')}</Badge> },
     { key: 'lastLoginAt', header: t('admin.users.lastLogin'), render: (u) => <span className="whitespace-nowrap text-xs text-slate-600">{u.lastLoginAt ? formatDateTime(u.lastLoginAt, lang) : t('admin.users.never')}</span> },
     { key: 'createdAt', header: t('admin.users.joined'), render: (u) => <span className="whitespace-nowrap text-xs text-slate-600">{formatDate(u.createdAt, lang)}</span> },
     {

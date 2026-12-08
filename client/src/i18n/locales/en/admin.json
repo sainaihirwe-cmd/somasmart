@@ -38,7 +38,6 @@
   "admin.users.role": "Role",
   "admin.users.changeRole": "Change role",
   "admin.users.inactive": "Inactive",
-  "admin.users.verified": "Email",
   "admin.users.lastLogin": "Last login",
   "admin.users.never": "Never",
   "admin.users.joined": "Joined",

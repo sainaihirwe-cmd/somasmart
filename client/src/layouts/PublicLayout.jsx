@@ -17,7 +17,7 @@ const links = [
 
 // Sign-in / account pages are shown bare: no site header or footer.
 const BARE = ['/', '/login', '/register', '/forgot-password'];
-const isBare = (p) => BARE.includes(p) || p.startsWith('/reset-password') || p.startsWith('/verify-email');
+const isBare = (p) => BARE.includes(p) || p.startsWith('/reset-password');
 
 export default function PublicLayout() {
   const { pathname } = useLocation();

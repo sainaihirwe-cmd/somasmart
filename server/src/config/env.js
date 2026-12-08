@@ -42,7 +42,6 @@ export const env = {
     pass: process.env.SMTP_PASS,
     from: process.env.EMAIL_FROM || 'SomaSmart <no-reply@somasmart.local>',
   },
-  requireEmailVerification: bool(process.env.REQUIRE_EMAIL_VERIFICATION, false),
   ai: {
     provider: process.env.AI_PROVIDER || 'anthropic', // 'anthropic' | 'openai' (any OpenAI-compatible API)
     apiKey: process.env.AI_API_KEY || process.env.ANTHROPIC_API_KEY,

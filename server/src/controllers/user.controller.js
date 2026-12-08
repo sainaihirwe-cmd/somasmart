@@ -8,7 +8,7 @@ const PROFILE_FIELDS = ['name', 'phone', 'bio', 'language', 'level', 'year', 'di
 
 // Teachers' professional data (name, subjects, school, ...) is maintained by administrators, not by the teacher.
 const TEACHER_SELF_FIELDS = ['language', 'avatarUrl'];
-const ADMIN_USER_FIELDS = ['role', 'isActive', 'name', 'emailVerified', 'phone', 'bio', 'district', 'schoolName', 'subjects', 'level', 'year'];
+const ADMIN_USER_FIELDS = ['role', 'isActive', 'name', 'phone', 'bio', 'district', 'schoolName', 'subjects', 'level', 'year'];
 
 export const updateProfile = asyncHandler(async (req, res) => {
   const data = pick(req.body, req.user.role === 'teacher' ? TEACHER_SELF_FIELDS : PROFILE_FIELDS);
@@ -49,7 +49,7 @@ export const adminUpdateUser = asyncHandler(async (req, res) => {
   if (!user) throw ApiError.notFound('User not found');
   assertManageable(user);
   if (req.body.role && !ADMIN_MANAGEABLE_ROLES.includes(req.body.role)) throw ApiError.forbidden('Only the Super Administrator can assign administrator roles');
-  const before = { role: user.role, isActive: user.isActive, name: user.name, emailVerified: user.emailVerified, phone: user.phone, district: user.district, schoolName: user.schoolName, subjects: (user.subjects || []).map(String).join(',') };
+  const before = { role: user.role, isActive: user.isActive, name: user.name, phone: user.phone, district: user.district, schoolName: user.schoolName, subjects: (user.subjects || []).map(String).join(',') };
   Object.assign(user, pick(req.body, ADMIN_USER_FIELDS));
   await user.save();
   const after = { ...user.toObject(), subjects: (user.subjects || []).map(String).join(',') };

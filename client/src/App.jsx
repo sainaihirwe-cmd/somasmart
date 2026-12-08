@@ -21,7 +21,6 @@ const P = {
   Register: lazy(() => import('./pages/auth/Register')),
   Forgot: lazy(() => import('./pages/auth/ForgotPassword')),
   Reset: lazy(() => import('./pages/auth/ResetPassword')),
-  Verify: lazy(() => import('./pages/auth/VerifyEmail')),
   // shared discovery pages (render under both the public layout and the dashboard)
   Library: lazy(() => import('./pages/shared/Library')),
   ResourceDetail: lazy(() => import('./pages/shared/ResourceDetail')),
@@ -107,7 +106,6 @@ export default function App() {
           <Route path="register" element={<P.Register />} />
           <Route path="forgot-password" element={<P.Forgot />} />
           <Route path="reset-password/:token" element={<P.Reset />} />
-          <Route path="verify-email/:token" element={<P.Verify />} />
           <Route path="resources" element={<G><P.Library /></G>} />
           <Route path="resources/:id" element={<G><P.ResourceDetail /></G>} />
           <Route path="scholarships" element={<G><P.Scholarships /></G>} />

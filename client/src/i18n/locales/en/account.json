@@ -69,10 +69,5 @@
   "account.pw.err.match": "Passwords do not match.",
   "account.info.title": "Account",
   "account.info.role": "Role",
-  "account.info.since": "Member since",
-  "account.verify.title": "Email verification",
-  "account.verify.verified": "Your email is verified.",
-  "account.verify.unverified": "Your email {email} is not verified yet.",
-  "account.verify.resend": "Resend verification email",
-  "account.verify.sent": "Verification email requested. Check your inbox."
+  "account.info.since": "Member since"
 }

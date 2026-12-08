@@ -29,8 +29,6 @@
 | POST | `/api/auth/login` | public | ✔ |
 | POST | `/api/auth/logout` | public |  |
 | GET | `/api/auth/me` | any logged-in user |  |
-| GET | `/api/auth/verify-email/:token` | public |  |
-| POST | `/api/auth/resend-verification` | any logged-in user |  |
 | POST | `/api/auth/forgot-password` | public | ✔ |
 | POST | `/api/auth/reset-password/:token` | public | ✔ |
 | POST | `/api/auth/change-password` | any logged-in user | ✔ |

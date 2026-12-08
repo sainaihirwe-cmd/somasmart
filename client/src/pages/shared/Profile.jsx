@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, MailWarning } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useConfig } from '../../contexts/ConfigContext';
 import { useI18n, LANGUAGES } from '../../i18n';
@@ -141,8 +140,6 @@ export default function Profile() {
   const { t, lang } = useI18n();
   const { user, setUser } = useAuth();
   const { run, loading } = useMutation();
-  const resend = () => run((api) => api.post('/auth/resend-verification'), { success: t('account.verify.sent') });
-
   return (
     <div>
       <PageHeader title={t('nav.profile')} subtitle={t('account.profile.subtitle')} />
@@ -160,17 +157,6 @@ export default function Profile() {
               <div><dt className="text-slate-500">{t('account.info.role')}</dt><dd><Badge tone="teal">{t(`role.${user.role}`)}</Badge></dd></div>
               {user.createdAt && <div><dt className="text-slate-500">{t('account.info.since')}</dt><dd className="font-medium">{formatDate(user.createdAt, lang)}</dd></div>}
             </dl>
-          </Card>
-          <Card>
-            <h2 className="mb-3 text-lg font-semibold">{t('account.verify.title')}</h2>
-            {user.emailVerified ? (
-              <p className="flex items-center gap-2 text-sm text-emerald-700"><CheckCircle2 className="h-5 w-5" aria-hidden="true" />{t('account.verify.verified')}</p>
-            ) : (
-              <div>
-                <p className="flex items-start gap-2 text-sm text-amber-800"><MailWarning className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />{t('account.verify.unverified', { email: user.email })}</p>
-                <Button className="mt-3" variant="secondary" size="sm" loading={loading} onClick={resend}>{t('account.verify.resend')}</Button>
-              </div>
-            )}
           </Card>
         </div>
       </div>

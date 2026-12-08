@@ -49,7 +49,6 @@ export const adminUserUpdateSchema = z.object({
   role: z.enum(ALL_ROLES).optional(),
   isActive: z.boolean().optional(),
   name: str(2, 100).optional(),
-  emailVerified: z.boolean().optional(),
   phone: optStr(30), bio: optStr(500), district: optStr(100), schoolName: optStr(150),
   subjects: z.array(objectId).max(30).optional(),
   level: z.enum(LEVELS).optional(), year: z.enum(ALL_YEARS).optional(),

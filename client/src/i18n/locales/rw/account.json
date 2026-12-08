@@ -69,10 +69,5 @@
   "account.pw.err.match": "Amajambobanga ntabwo ahura.",
   "account.info.title": "Konti",
   "account.info.role": "Uruhare",
-  "account.info.since": "Umunyamuryango kuva",
-  "account.verify.title": "Kwemeza imeri",
-  "account.verify.verified": "Imeri yawe yemejwe.",
-  "account.verify.unverified": "Imeri yawe {email} ntiremezwa.",
-  "account.verify.resend": "Ongera wohereze imeri yo kwemeza",
-  "account.verify.sent": "Imeri yo kwemeza yasabwe. Reba muri inbox yawe."
+  "account.info.since": "Umunyamuryango kuva"
 }

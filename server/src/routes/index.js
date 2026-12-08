@@ -37,8 +37,6 @@ a.post('/register', authLimiter, validate(v.registerSchema), auth.register);
 a.post('/login', authLimiter, validate(v.loginSchema), auth.login);
 a.post('/logout', auth.logout);
 a.get('/me', protect, auth.me);
-a.get('/verify-email/:token', auth.verifyEmail);
-a.post('/resend-verification', protect, authLimiter, auth.resendVerification);
 a.post('/forgot-password', authLimiter, validate(v.forgotSchema), auth.forgotPassword);
 a.post('/reset-password/:token', authLimiter, validate(v.resetSchema), auth.resetPassword);
 a.post('/change-password', protect, validate(v.changePasswordSchema), auth.changePassword);

@@ -50,7 +50,7 @@ export default function Register() {
     try {
       await register(payload);
       toast.success(t('public.auth.registered'));
-      nav('/app', { replace: true });
+      nav('/login', { replace: true });
     } catch (err) {
       setErrors(getFieldErrors(err));
       setFormError(getErrorMessage(err));

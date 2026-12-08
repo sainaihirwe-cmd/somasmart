@@ -4,7 +4,7 @@ import { ApiError } from '../utils/ApiError.js';
 import { asyncHandler, ok, created, randomToken, hashToken } from '../utils/helpers.js';
 import { setAuthCookie, cookieOptions } from '../middleware/auth.js';
 import { env } from '../config/env.js';
-import { sendVerificationEmail, sendResetEmail } from '../services/email.js';
+import { sendResetEmail } from '../services/email.js';
 import { getSettings } from '../services/settings.js';
 import { notify } from '../services/notify.js';
 import { YEARS } from '../config/constants.js';
@@ -19,11 +19,8 @@ export const register = asyncHandler(async (req, res) => {
   if (req.body.level && req.body.year && !YEARS[req.body.level].includes(req.body.year)) throw ApiError.badRequest(`Year ${req.body.year} does not belong to ${req.body.level}`);
   if (await User.exists({ email: req.body.email })) throw ApiError.conflict('An account with this email already exists');
 
-  const token = randomToken();
-  const user = await User.create({ ...req.body, emailVerifyToken: hashToken(token), emailVerifyExpires: new Date(Date.now() + 48 * 3600 * 1000) });
-  sendVerificationEmail(user, token);
+  const user = await User.create(req.body);
   notify(user._id, { type: 'account', title: 'Welcome to SomaSmart!', body: 'Complete your profile to get personalised recommendations.', link: '/app/profile' });
-  setAuthCookie(res, user);
   created(res, { user });
 });
 
@@ -40,7 +37,6 @@ export const login = asyncHandler(async (req, res) => {
     throw invalid;
   }
   if (!user.isActive) throw ApiError.forbidden('This account has been deactivated. Contact support.');
-  if (env.requireEmailVerification && !user.emailVerified) throw ApiError.forbidden('Please verify your email before logging in.');
   user.failedLogins = 0; user.lockUntil = undefined; user.lastLoginAt = new Date();
   await user.save({ validateBeforeSave: false });
   Activity.create({ user: user._id, action: 'login', label: 'Logged in' }).catch(() => {});
@@ -56,25 +52,6 @@ export const logout = (_req, res) => {
 };
 
 export const me = asyncHandler(async (req, res) => ok(res, { user: req.user }));
-
-export const verifyEmail = asyncHandler(async (req, res) => {
-  const user = await User.findOne({ emailVerifyToken: hashToken(req.params.token), emailVerifyExpires: { $gt: new Date() } }).select('+emailVerifyToken +emailVerifyExpires');
-  if (!user) throw ApiError.badRequest('Verification link is invalid or has expired');
-  user.emailVerified = true; user.emailVerifyToken = undefined; user.emailVerifyExpires = undefined;
-  await user.save({ validateBeforeSave: false });
-  ok(res, { message: 'Email verified successfully' });
-});
-
-export const resendVerification = asyncHandler(async (req, res) => {
-  if (req.user.emailVerified) return ok(res, { message: 'Email already verified' });
-  const token = randomToken();
-  req.user.emailVerifyToken = hashToken(token); req.user.emailVerifyExpires = new Date(Date.now() + 48 * 3600 * 1000);
-  await req.user.save({ validateBeforeSave: false });
-  if (!(await sendVerificationEmail(req.user, token))) {
-    throw new ApiError(503, 'Verification email could not be sent. Configure SMTP and try again.');
-  }
-  ok(res, { message: 'Verification email sent' });
-});
 
 export const forgotPassword = asyncHandler(async (req, res) => {
   const user = await User.findOne({ email: req.body.email });

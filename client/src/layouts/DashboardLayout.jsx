@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { NavLink, Outlet, useNavigate, Link } from 'react-router-dom';
-import { Menu, X, LogOut, MailWarning } from 'lucide-react';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Menu, X, LogOut } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useConfig } from '../contexts/ConfigContext';
 import { useT } from '../i18n';
@@ -58,9 +58,6 @@ export default function DashboardLayout() {
           <div className="flex items-center gap-2"><LanguageSwitcher /><NotificationBell /></div>
         </header>
         {maintenanceMode && <div className="bg-amber-100 px-4 py-2 text-center text-sm text-amber-900">The platform is in maintenance mode. Some features may be unavailable.</div>}
-        {!user.emailVerified && (
-          <div className="flex items-center gap-2 bg-sky-50 px-4 py-2 text-sm text-sky-900"><MailWarning className="h-4 w-4 shrink-0" /> Your email is not verified yet. <Link to="/app/profile" className="font-semibold underline">Verify now</Link></div>
-        )}
         <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6"><Outlet /></main>
       </div>
     </div>

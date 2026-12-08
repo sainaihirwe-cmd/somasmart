@@ -99,7 +99,7 @@ export const broadcastHistory = asyncHandler(async (req, res) => {
 const esc = (v) => `"${String(v ?? '').replace(/"/g, '""').replace(/^([=+\-@])/, "'$1")}"`;
 export const usersCsv = asyncHandler(async (req, res) => {
   const users = await User.find({}).sort('createdAt').limit(50000).lean();
-  const csv = ['Name,Email,Role,Active,Verified,Joined,Last login', ...users.map((u) => [u.name, u.email, u.role, u.isActive, u.emailVerified, u.createdAt?.toISOString(), u.lastLoginAt?.toISOString()].map(esc).join(','))].join('\n');
+  const csv = ['Name,Email,Role,Active,Joined,Last login', ...users.map((u) => [u.name, u.email, u.role, u.isActive, u.createdAt?.toISOString(), u.lastLoginAt?.toISOString()].map(esc).join(','))].join('\n');
   await audit(req, { action: 'report.export', targetType: 'User', summary: `Exported users report (${users.length} rows)` });
   res.setHeader('Content-Type', 'text/csv; charset=utf-8');
   res.setHeader('Content-Disposition', 'attachment; filename="users-report.csv"');

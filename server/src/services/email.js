@@ -38,10 +38,6 @@ export async function sendEmail({ to, subject, html, text }) {
 
 const link = (url, label) => `<p><a href="${url}" style="background:#0f766e;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;display:inline-block">${label}</a></p><p style="font-size:12px;color:#6b7280">If the button does not work, copy this link: ${url}</p>`;
 
-export const sendVerificationEmail = (user, token) => {
-  const url = `${env.clientUrls[0]}/verify-email/${token}`;
-  return sendEmail({ to: user.email, subject: 'Verify your SomaSmart account', html: `<p>Hello ${user.name},</p><p>Please confirm your email address.</p>${link(url, 'Verify email')}`, text: `Verify your email: ${url}` });
-};
 export const sendResetEmail = (user, token) => {
   const url = `${env.clientUrls[0]}/reset-password/${token}`;
   return sendEmail({ to: user.email, subject: 'Reset your SomaSmart password', html: `<p>Hello ${user.name},</p><p>We received a request to reset your password. This link expires in 1 hour. If you did not ask for this, ignore this email.</p>${link(url, 'Reset password')}`, text: `Reset your password: ${url}` });
