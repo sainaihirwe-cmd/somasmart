@@ -198,6 +198,7 @@
   "public.auth.loginSub": "Injira ukomeze kwiga.",
   "public.auth.welcomeBack": "Karibu nanone, {name}",
   "public.auth.noAccount": "Uri mushya kuri SomaSmart?",
+  "public.auth.studentSignUp": "Iyandikishe nk'umunyeshuri",
   "public.auth.forgotLink": "Wibagiwe ijambobanga?",
   "public.auth.registerTitle": "Fungura konti yawe",
   "public.auth.registerSub": "Ni ubuntu ku banyeshuri. Bifata umunota umwe.",

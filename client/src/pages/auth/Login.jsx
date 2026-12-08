@@ -43,7 +43,11 @@ export default function Login() {
   };
 
   return (
-    <AuthShell title={t('public.auth.loginTitle')} subtitle={t('public.auth.loginSub')}>
+    <AuthShell
+      title={t('public.auth.loginTitle')}
+      subtitle={t('public.auth.loginSub')}
+      footer={<>{t('public.auth.noAccount')} <Link to="/register" className="font-semibold text-brand-700 hover:underline">{t('public.auth.studentSignUp')}</Link></>}
+    >
       <form onSubmit={submit} noValidate className="space-y-4">
         {formError && <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">{formError}</div>}
         <Input label={t('label.email')} type="email" autoComplete="email" required value={form.email} error={errors.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />

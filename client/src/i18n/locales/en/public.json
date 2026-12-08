@@ -198,6 +198,7 @@
   "public.auth.loginSub": "Log in to continue learning.",
   "public.auth.welcomeBack": "Welcome back, {name}",
   "public.auth.noAccount": "New to SomaSmart?",
+  "public.auth.studentSignUp": "Sign up as a student",
   "public.auth.forgotLink": "Forgot password?",
   "public.auth.registerTitle": "Create your account",
   "public.auth.registerSub": "Free for students. It takes about a minute.",
