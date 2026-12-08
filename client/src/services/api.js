@@ -1,6 +1,9 @@
 import axios from 'axios';
 
-const baseURL = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
+const configuredApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+const baseURL = configuredApiUrl
+  ? (/\/api$/i.test(configuredApiUrl) ? configuredApiUrl : `${configuredApiUrl}/api`)
+  : '/api';
 
 /**
  * Axios instance. Auth uses an httpOnly cookie set by the server (withCredentials) — the token is never
