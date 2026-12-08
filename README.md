@@ -109,10 +109,9 @@ The platform is designed with Law No. 058/2021 (protection of personal data and 
 
 ## Deployment (free tiers)
 1. **MongoDB Atlas** – create an M0 cluster, a database user, allow Render's IPs (or `0.0.0.0/0` with a strong password), copy the SRV string. Free tier: 512 MB.
-2. **Render (API)** – New → Web Service (or Blueprint using `render.yaml`), root `server`, build `npm install`, start `npm start`. Set env vars (`NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET`, `CLIENT_URL=https://<your-app>.vercel.app`, Cloudinary/SMTP/AI as desired). Free instances sleep after inactivity (cold start ≈ 30–60 s) and have an ephemeral disk. Then run `create-admin` (Render shell, or locally with the Atlas URI).
-3. **Vercel (frontend)** – import the repo, root directory `client`, framework Vite, env `VITE_API_URL=https://<your-api>.onrender.com/api`. `vercel.json` handles SPA routing.
-4. Production cookies are `SameSite=None; Secure` automatically; `CLIENT_URL` must match the Vercel origin exactly (add a custom domain there too). Note: browsers that block third-party cookies may break cross-site sessions — serving both under one parent domain (e.g. `app.` and `api.` subdomains) avoids this.
-5. Paid needs as you grow: Render always-on instance, Atlas M10+ (backups), larger Cloudinary quota, transactional email provider.
+2. **Render (frontend + API)** – create or sync the Blueprint in `render.yaml`. It builds the client and serves it with the API from one Web Service: leave Root Directory empty, build with `npm run render-build`, and start with `npm start`. Set `NODE_ENV=production`, `MONGODB_URI`, and `JWT_SECRET`; `CLIENT_URL` is not needed for same-origin requests. The single service URL serves both the app and `/api`. Free instances sleep after inactivity (cold start ≈ 30–60 s) and have an ephemeral disk.
+3. Then run `create-admin` (Render Shell, or locally with the Atlas URI) and optionally `npm run seed -- --structure-only --prefix server` to initialize the academic structure.
+4. Paid needs as you grow: Render always-on instance, Atlas M10+ (backups), larger Cloudinary quota, transactional email provider.
 
 ### Backup & recovery
 Atlas M0 has no automated backups. Schedule `mongodump --uri "$MONGODB_URI" --gzip --archive=somasmart-$(date +%F).gz` (e.g. GitHub Actions cron → encrypted storage) and test restores with `mongorestore --gzip --archive=… --drop` into a staging database. On paid tiers enable Atlas continuous backups. Cloudinary assets should be exported periodically too.
@@ -131,15 +130,3 @@ See also: [`docs/STRUCTURE.md`](docs/STRUCTURE.md) for the annotated folder tree
 
 ## Status
 See the final report in the project hand-off for what has been built and verified vs. what remains.
-
-## Simplest deploy: one Render service
-
-The API also serves the built frontend, so a single Render **Web Service** is enough (one URL, no CORS or cross-site cookie setup):
-
-- Root Directory: *(leave empty)*
-- Build Command: `npm run render-build`
-- Start Command: `npm start`
-- Environment: `NODE_ENV=production`, `MONGODB_URI` (Atlas), `JWT_SECRET` (long random text). `CLIENT_URL` is optional.
-- Health Check Path: `/api/health`
-
-Then in the service Shell run `create-admin` (see above) and `npm run seed -- --structure-only --prefix server`. `render.yaml` describes the same service.

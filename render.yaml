@@ -1,12 +1,10 @@
-# Render Blueprint - BACKEND ONLY (API). The frontend is deployed separately and connected later.
-# Dashboard: New -> Blueprint -> pick this repo. Every field below is filled in for you.
+# Render Blueprint - one service serves the frontend and API from the same origin.
 services:
   - type: web
     name: somasmart-api
     runtime: node
     plan: free
-    rootDir: server
-    buildCommand: npm install && npm run build
+    buildCommand: npm run render-build
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
@@ -16,8 +14,6 @@ services:
         sync: false          # paste your MongoDB Atlas connection string (…mongodb.net/somasmart?retryWrites=true&w=majority)
       - key: JWT_SECRET
         generateValue: true
-      - key: CLIENT_URL
-        sync: false          # later: the frontend address, e.g. https://somasmart-web.onrender.com (comma-separate several)
       - key: CLOUDINARY_CLOUD_NAME
         sync: false
       - key: CLOUDINARY_API_KEY
