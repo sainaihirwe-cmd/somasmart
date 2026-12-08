@@ -1,6 +1,12 @@
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { api, startDb, stopDb, resetDb, makeUser, User } from './helpers.js';
-import { outbox } from '../src/services/email.js';
+
+vi.mock('../src/services/email.js', async (importOriginal) => {
+  const actual = await importOriginal();
+  return { ...actual, sendVerificationEmail: vi.fn(actual.sendVerificationEmail) };
+});
+
+import { outbox, sendVerificationEmail } from '../src/services/email.js';
 
 beforeAll(startDb);
 afterAll(stopDb);
@@ -89,6 +95,14 @@ describe('authentication', () => {
     const token = outbox.at(-1).text.match(/verify-email\/([a-f0-9]+)/)[1];
     expect((await api().get(`/api/auth/verify-email/${token}`)).status).toBe(200);
     expect((await User.findOne({ email: 'verify@example.com' })).emailVerified).toBe(true);
+  });
+
+  it('reports when a verification email cannot be delivered', async () => {
+    const { h } = await makeUser('student', { emailVerified: false });
+    sendVerificationEmail.mockResolvedValueOnce(false);
+    const res = await api().post('/api/auth/resend-verification').set(h);
+    expect(res.status).toBe(503);
+    expect(res.body.message).toMatch(/verification email could not be sent/i);
   });
 
   it('invalidates old tokens after a password change', async () => {

@@ -70,7 +70,9 @@ export const resendVerification = asyncHandler(async (req, res) => {
   const token = randomToken();
   req.user.emailVerifyToken = hashToken(token); req.user.emailVerifyExpires = new Date(Date.now() + 48 * 3600 * 1000);
   await req.user.save({ validateBeforeSave: false });
-  await sendVerificationEmail(req.user, token);
+  if (!(await sendVerificationEmail(req.user, token))) {
+    throw new ApiError(503, 'Verification email could not be sent. Configure SMTP and try again.');
+  }
   ok(res, { message: 'Verification email sent' });
 });
 
