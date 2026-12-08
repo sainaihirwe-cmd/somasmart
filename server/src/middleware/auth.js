@@ -24,6 +24,13 @@ export function setAuthCookie(res, user) {
   return token;
 }
 
+export async function migrateLegacySuperAdminRole(user) {
+  if (user.role !== 'super admin') return user;
+  user.role = 'super_admin';
+  await user.save();
+  return user;
+}
+
 function extractToken(req) {
   const h = req.headers.authorization;
   if (h?.startsWith('Bearer ')) return h.slice(7);
@@ -41,6 +48,7 @@ async function resolveUser(req) {
   }
   const user = await User.findById(payload.sub);
   if (!user) throw ApiError.unauthorized('Account no longer exists');
+  await migrateLegacySuperAdminRole(user);
   if (!user.isActive) throw ApiError.forbidden('This account has been deactivated. Contact support.');
   if (user.passwordChangedAt && payload.iat < Math.floor(user.passwordChangedAt.getTime() / 1000)) {
     throw ApiError.unauthorized('Password was changed. Please log in again.');

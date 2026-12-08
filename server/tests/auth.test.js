@@ -58,6 +58,17 @@ describe('authentication', () => {
     expect(res.status).toBe(200);
   });
 
+  it('repairs the legacy super admin role spelling during authentication', async () => {
+    const { user, h } = await makeUser('super_admin');
+    await User.updateOne({ _id: user._id }, { $set: { role: 'super admin' } });
+
+    const res = await api().get('/api/auth/me').set(h);
+
+    expect(res.status).toBe(200);
+    expect(res.body.data.user.role).toBe('super_admin');
+    expect((await User.findById(user._id)).role).toBe('super_admin');
+  });
+
   it('locks the account after repeated failures', async () => {
     await api().post('/api/auth/register').send({ ...valid, email: 'lock@example.com' });
     for (let i = 0; i < 5; i++) await api().post('/api/auth/login').send({ email: 'lock@example.com', password: 'Bad12345' });

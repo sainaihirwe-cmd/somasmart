@@ -2,7 +2,7 @@ import bcrypt from 'bcrypt';
 import { User, Activity } from '../models/index.js';
 import { ApiError } from '../utils/ApiError.js';
 import { asyncHandler, ok, created, randomToken, hashToken } from '../utils/helpers.js';
-import { setAuthCookie, cookieOptions } from '../middleware/auth.js';
+import { setAuthCookie, cookieOptions, migrateLegacySuperAdminRole } from '../middleware/auth.js';
 import { env } from '../config/env.js';
 import { sendResetEmail } from '../services/email.js';
 import { getSettings } from '../services/settings.js';
@@ -37,6 +37,7 @@ export const login = asyncHandler(async (req, res) => {
     throw invalid;
   }
   if (!user.isActive) throw ApiError.forbidden('This account has been deactivated. Contact support.');
+  await migrateLegacySuperAdminRole(user);
   user.failedLogins = 0; user.lockUntil = undefined; user.lastLoginAt = new Date();
   await user.save({ validateBeforeSave: false });
   Activity.create({ user: user._id, action: 'login', label: 'Logged in' }).catch(() => {});
